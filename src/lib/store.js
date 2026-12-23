@@ -7,10 +7,11 @@ const KEY = 'onthiweb.v1'
 const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k)
 const obj = v => (v && typeof v === 'object' && !Array.isArray(v) ? v : {})
 
-// Mọi file trong content/ được đóng gói lúc build.
-const seeds = {}
-for (const [path, d] of Object.entries(import.meta.glob('../../content/*.json', { eager: true, import: 'default' }))) {
+// Mọi file trong content/ được đóng gói lúc build. Đề trong content/mo-rong/ hiện ở mục "Mở rộng".
+const seeds = {}, extra = new Set()
+for (const [path, d] of Object.entries(import.meta.glob('../../content/**/*.json', { eager: true, import: 'default' }))) {
   const q = C.normQuiz(d, path.split('/').pop().replace('.json', '')); seeds[q.id] = q
+  if (path.includes('/mo-rong/')) extra.add(q.id)
 }
 for (const text of Object.values(import.meta.glob('../../content/*.md', { eager: true, query: '?raw', import: 'default' }))) {
   seeds[C.parseCards(text).id] = { type: 'cards', text }
@@ -87,6 +88,7 @@ export function getSet(id) {
 export function resolve(it) { const s = getSet(it.set); return (s && s.type === 'quiz' && s.byKey.get(it.key)) || null }
 
 export const allIds = () => [...Object.keys(seeds), ...Object.keys(db.sets).filter(k => !has(seeds, k))]
+export const isExtra = id => extra.has(id)
 export const hasSeed = id => has(seeds, id)
 export const isSeed = id => has(seeds, id) && !has(db.sets, id)
 export const exists = id => has(seeds, id) || has(db.sets, id)

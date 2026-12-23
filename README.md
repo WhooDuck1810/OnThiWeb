@@ -18,7 +18,7 @@ Build xong có thể bấm đúp `dist/index.html` để mở, không cần serv
 ## Thêm đề, thêm card
 
 - **Trên web:** Nhập file → chọn PDF, JSON, MD, TXT hoặc dán chữ → xem trước, sửa → lưu.
-- **Có sẵn cho mọi máy:** bỏ file `.json` (đề) hoặc `.md` (card) vào `content/`, chạy `npm run check` rồi `npm run build`.
+- **Có sẵn cho mọi máy:** bỏ file `.json` (đề) hoặc `.md` (card) vào `content/` (đề thêm thì vào `content/mo-rong/`, hiện ở mục Mở rộng), chạy `npm run check` rồi `npm run build`.
 
 ### Đề (JSON)
 
