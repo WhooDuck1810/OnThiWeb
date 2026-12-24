@@ -1,0 +1,529 @@
+{
+ "type": "quiz",
+ "id": "co3133-de-4",
+ "title": "CO3133 Deep Learning – Đề luyện 4",
+ "course": "CO3133",
+ "minutes": 60,
+ "questions": [
+  {
+   "id": 1,
+   "topic": "Basics",
+   "q": "On a test set, the sum of squared errors is SSE = 20 and the total sum of squares is SST = 80. What is R²?",
+   "options": [
+    "0.25",
+    "0.75",
+    "4.00",
+    "0.80"
+   ],
+   "answer": 1,
+   "explain": "R² = 1 − SSE/SST = 1 − 0.25 = <b>0.75</b>. Bẫy: 0.25 là quên lấy 1 trừ."
+  },
+  {
+   "id": 2,
+   "topic": "Basics",
+   "q": "In single-label multi-class classification, micro-averaged F1 is always equal to which other metric?",
+   "options": [
+    "Balanced accuracy",
+    "Accuracy",
+    "Macro-averaged F1",
+    "Recall of the rarest class"
+   ],
+   "answer": 1,
+   "explain": "Mỗi mẫu đoán sai tạo đúng 1 FP (cho lớp đoán) và 1 FN (cho lớp thật), nên micro P = micro R = <b>accuracy</b>. Macro-F1 thì khác, vì mỗi lớp nặng ngang nhau."
+  },
+  {
+   "id": 3,
+   "topic": "Basics",
+   "q": "A screening test must miss as few sick patients as possible, and false alarms can be checked later. Which metric matters most?",
+   "options": [
+    "Specificity",
+    "Precision",
+    "Recall",
+    "Accuracy"
+   ],
+   "answer": 2,
+   "explain": "Bỏ sót người bệnh = FN. <b>Recall</b> = TP/(TP + FN) phạt đúng chỗ đó. Precision quan trọng khi báo nhầm mới là thứ tốn kém, ví dụ lọc spam."
+  },
+  {
+   "id": 4,
+   "topic": "Basics",
+   "q": "An MLP has three fully connected layers but no activation functions between them. What can it represent?",
+   "options": [
+    "Only linear (affine) functions, the same as one layer",
+    "Any piecewise linear function with up to three pieces",
+    "Any continuous function, given enough hidden units",
+    "Only quadratic functions, because the weights multiply"
+   ],
+   "answer": 0,
+   "explain": "W₃(W₂(W₁x + b₁) + b₂) + b₃ vẫn có dạng Wx + b. Chồng bao nhiêu lớp mà <b>không có activation</b> thì vẫn chỉ là một lớp tuyến tính."
+  },
+  {
+   "id": 5,
+   "topic": "Training",
+   "q": "An MLP maps 784 inputs to 128 hidden units and then to 10 outputs, with biases. How many parameters does it have?",
+   "options": [
+    "101,770",
+    "100,480",
+    "101,632",
+    "102,560"
+   ],
+   "answer": 0,
+   "explain": "784·128 + 128 = 100,480; 128·10 + 10 = 1,290; tổng <b>101,770</b>. Bẫy: 101,632 là quên bias; 100,480 là chỉ tính lớp đầu."
+  },
+  {
+   "id": 6,
+   "topic": "Training",
+   "q": "The gradient is g = (6, 8). It is clipped by global norm with max_norm = 5. What is the clipped gradient?",
+   "options": [
+    "(3, 4)",
+    "(5, 5)",
+    "(1, 3)",
+    "(6, 5)"
+   ],
+   "answer": 0,
+   "explain": "‖g‖ = 10 &gt; 5 nên nhân với 5/10: <b>(3, 4)</b>. Hướng giữ nguyên, chỉ độ dài đổi. Bẫy: (5, 5) là clip từng giá trị (clip by value)."
+  },
+  {
+   "id": 7,
+   "topic": "Training",
+   "q": "Let f = x·y + x with x = 2 and y = 3. What is ∂f/∂x?",
+   "options": [
+    "8",
+    "4",
+    "2",
+    "3"
+   ],
+   "answer": 1,
+   "explain": "x đi vào f qua <b>hai đường</b>: nhánh nhân cho y = 3, nhánh cộng cho 1 → 3 + 1 = <b>4</b>. Bẫy: 3 là quên cộng nhánh thứ hai; 8 là giá trị của f."
+  },
+  {
+   "id": 8,
+   "topic": "Training",
+   "q": "A model trains well with batch size 256 and learning rate 0.1. Following the linear scaling rule, which learning rate suits batch size 1024?",
+   "options": [
+    "0.025",
+    "0.2",
+    "0.4",
+    "1.6"
+   ],
+   "answer": 2,
+   "explain": "Batch tăng 4 lần thì lr tăng 4 lần: <b>0.4</b>. Đây là heuristic, thường đi kèm warmup. Bẫy: 0.2 là scale theo √4; 0.025 là làm ngược."
+  },
+  {
+   "id": 9,
+   "topic": "CNN",
+   "q": "A 224×224 image passes a convolution (kernel 7, stride 2, padding 3) and then a max pooling (kernel 3, stride 2, padding 1). What is the final spatial size?",
+   "options": [
+    "56×56",
+    "55×55",
+    "28×28",
+    "112×112"
+   ],
+   "answer": 0,
+   "explain": "Conv: ⌊(224 + 6 − 7)/2⌋ + 1 = 112. Pool: ⌊(112 + 2 − 3)/2⌋ + 1 = <b>56</b>. Đây là phần mở đầu của ResNet. Bẫy: 112 là mới qua lớp đầu."
+  },
+  {
+   "id": 10,
+   "topic": "CNN",
+   "q": "How many weights does <code>nn.Conv2d(32, 64, kernel_size=3, groups=32, bias=False)</code> have?",
+   "options": [
+    "18,432",
+    "576",
+    "2,048",
+    "288"
+   ],
+   "answer": 1,
+   "explain": "Mỗi filter chỉ nhìn 32/32 = 1 channel vào: 64·1·9 = <b>576</b>. Bẫy: 18,432 = 64·32·9 là conv thường; 288 là khi chỉ có 32 channels ra."
+  },
+  {
+   "id": 11,
+   "topic": "CNN",
+   "q": "Without bias, about what fraction of a standard 3×3 convolution's parameters does a depthwise separable version need when there are 256 output channels?",
+   "options": [
+    "0.004",
+    "0.250",
+    "0.115",
+    "0.333"
+   ],
+   "answer": 2,
+   "explain": "Tỉ lệ = 1/C_out + 1/k² = 1/256 + 1/9 = <b>0.115</b>, tức là ít hơn khoảng 8.7 lần. Phần lớn chi phí còn lại nằm ở pointwise 1×1."
+  },
+  {
+   "id": 12,
+   "topic": "CNN",
+   "q": "Three 3×3 convolutions with stride 1 use dilations 1, 2 and 4. What is the receptive field?",
+   "options": [
+    "13",
+    "9",
+    "7",
+    "15"
+   ],
+   "answer": 3,
+   "explain": "1 + 2·1 + 2·2 + 2·4 = <b>15</b>. Bẫy: 7 là khi không có dilation. Tăng dilation theo luỹ thừa 2 làm RF tăng rất nhanh mà params giữ nguyên."
+  },
+  {
+   "id": 13,
+   "topic": "CNN",
+   "q": "The input image is shifted 3 pixels to the right, and the feature map of a stride-1 convolution shifts 3 pixels to the right too (ignoring borders). What is this property called?",
+   "options": [
+    "Rotation equivariance",
+    "Translation equivariance",
+    "Translation invariance",
+    "Permutation invariance"
+   ],
+   "answer": 1,
+   "explain": "Input dịch, output <b>dịch theo</b> = equivariance. Invariance là input dịch mà output <b>không đổi</b>, ví dụ gần đạt được sau global pooling."
+  },
+  {
+   "id": 14,
+   "topic": "CNN design",
+   "q": "A map of shape (B, 512, 7, 7) goes through global average pooling and then a linear layer with 1,000 outputs and bias. How many parameters does the linear layer have?",
+   "options": [
+    "513,000",
+    "512,000",
+    "25,089,000",
+    "50,000"
+   ],
+   "answer": 0,
+   "explain": "GAP cho (B, 512) → 512·1000 + 1000 = <b>513,000</b>. Nếu flatten thay vì GAP thì vào 25,088 chiều và ra 25,089,000 params, gấp khoảng 49 lần."
+  },
+  {
+   "id": 15,
+   "topic": "CNN design",
+   "q": "GroupNorm with 8 groups is applied to a map with 32 channels. Over what is each mean computed?",
+   "options": [
+    "4 channels and all H×W positions of the whole batch",
+    "32 channels at a single position of one sample",
+    "4 channels and all H×W positions of one sample",
+    "8 channels and all H×W positions of one sample"
+   ],
+   "answer": 2,
+   "explain": "32/8 = <b>4 channels mỗi nhóm</b>, tính trên C/G, H, W của <b>từng mẫu</b>. Bẫy: 8 là số nhóm, không phải số channels mỗi nhóm."
+  },
+  {
+   "id": 16,
+   "topic": "CNN design",
+   "q": "Why is <code>bias=False</code> often used in a convolution that is directly followed by BatchNorm?",
+   "options": [
+    "A bias would double the size of the output feature map",
+    "A bias would make the running statistics learnable",
+    "BatchNorm needs all of its inputs to be positive numbers",
+    "BatchNorm subtracts the mean and has its own shift β"
+   ],
+   "answer": 3,
+   "explain": "BN trừ mean nên bias của conv bị <b>triệt tiêu</b>, và β của BN đã làm việc dịch. Giữ bias chỉ tốn params thừa."
+  },
+  {
+   "id": 17,
+   "topic": "RNN",
+   "q": "Why is a bidirectional LSTM not suitable for real-time forecasting?",
+   "options": [
+    "It cannot be trained with gradient descent",
+    "It has no hidden state for the forward direction",
+    "It accepts only sequences of a fixed length",
+    "It needs future inputs that are not available yet"
+   ],
+   "answer": 3,
+   "explain": "Chiều ngược đọc chuỗi từ <b>cuối về đầu</b>, nên phải có cả tương lai. Lý do này cũng khiến nó không dùng để sinh chữ từng bước."
+  },
+  {
+   "id": 18,
+   "topic": "RNN",
+   "q": "In an LSTM, c<sub>t</sub> = 1.0 and the output gate is o = 0.5. What is h<sub>t</sub>?",
+   "options": [
+    "0.500",
+    "0.762",
+    "0.231",
+    "0.381"
+   ],
+   "answer": 3,
+   "explain": "h_t = o ⊙ tanh(c_t) = 0.5·tanh(1) = 0.5·0.762 = <b>0.381</b>. Bẫy: 0.5 là quên tanh; 0.762 là quên output gate."
+  },
+  {
+   "id": 19,
+   "topic": "RNN",
+   "q": "In a GRU, the reset gate r is close to 0. What is the effect?",
+   "options": [
+    "The new state is an almost exact copy of the past state",
+    "The candidate state is computed almost without the input",
+    "The candidate state is computed almost without the past state",
+    "The gradient is clipped to zero for all the earlier steps"
+   ],
+   "answer": 2,
+   "explain": "r nhân vào h_{t−1} khi tạo h̃, nên r ≈ 0 là <b>bỏ qua quá khứ</b> trong candidate. Còn giữ hay thay state cũ là việc của update gate z."
+  },
+  {
+   "id": 20,
+   "topic": "Transformer",
+   "q": "All attention layers are removed from a Transformer encoder, and only the feed-forward sublayers remain. What is lost?",
+   "options": [
+    "The ability to process the tokens of a sequence in parallel",
+    "The residual connections around each of the sublayers",
+    "The exchange of information between different tokens",
+    "The nonlinearity that is applied inside each token"
+   ],
+   "answer": 2,
+   "explain": "FFN xử lý <b>từng token riêng</b>. Chỉ attention cho các token trao đổi với nhau, nên bỏ attention thì mỗi token thành độc lập."
+  },
+  {
+   "id": 21,
+   "topic": "Transformer",
+   "q": "A model uses learned absolute position embeddings for up to 512 positions with d = 768. How many parameters does this table have?",
+   "options": [
+    "262,144",
+    "393,216",
+    "589,824",
+    "1,280"
+   ],
+   "answer": 1,
+   "explain": "Bảng 512 × 768 = <b>393,216</b>. Sinusoidal, RoPE và ALiBi thì thêm 0 params. Bẫy: 589,824 = 768² và 262,144 = 512² là nhân nhầm chiều."
+  },
+  {
+   "id": 22,
+   "topic": "Transformer",
+   "q": "A query has raw scores q·k = [2, 0] for two tokens, and d<sub>k</sub> = 4. What attention weight does the first token get?",
+   "options": [
+    "0.731",
+    "0.881",
+    "0.622",
+    "0.500"
+   ],
+   "answer": 0,
+   "explain": "Chia √4 = 2 → [1, 0] → e/(e + 1) = <b>0.731</b>. Bẫy: 0.881 là quên chia; 0.622 là chia cho d_k = 4 thay vì √d_k."
+  },
+  {
+   "id": 23,
+   "topic": "Transformer",
+   "q": "A causal mask is applied to a sequence of 6 tokens. How many entries of the 6×6 score matrix are blocked?",
+   "options": [
+    "15",
+    "18",
+    "30",
+    "21"
+   ],
+   "answer": 0,
+   "explain": "Che các ô j &gt; i: 6·5/2 = <b>15</b>. Còn lại 21 ô, gồm cả đường chéo vì mỗi token được nhìn chính nó."
+  },
+  {
+   "id": 24,
+   "topic": "Transformer",
+   "q": "A ViT splits a 224×224 image into 32×32 patches and adds a [CLS] token. What is the sequence length?",
+   "options": [
+    "197",
+    "49",
+    "8",
+    "50"
+   ],
+   "answer": 3,
+   "explain": "(224/32)² = 7² = 49 patch, cộng [CLS] = <b>50</b>. Bẫy: 197 là patch 16×16; 49 là quên [CLS]."
+  },
+  {
+   "id": 25,
+   "topic": "Transformer",
+   "q": "What is the pretraining objective of T5?",
+   "options": [
+    "Next-token prediction with a decoder-only model",
+    "Contrastive matching between images and texts",
+    "Next-sentence prediction on pairs of sentences",
+    "Span corruption: rebuild the missing text spans"
+   ],
+   "answer": 3,
+   "explain": "T5 là encoder–decoder: che các <b>đoạn (span)</b> liên tiếp rồi bắt decoder viết lại. NSP là của BERT, contrastive là CLIP, next-token với decoder-only là GPT."
+  },
+  {
+   "id": 26,
+   "topic": "SSL",
+   "q": "For one anchor in InfoNCE, sim/τ is ln 4 for the positive and 0 for each of two negatives. What is the loss (natural log)?",
+   "options": [
+    "1.099",
+    "0.405",
+    "0.693",
+    "0.223"
+   ],
+   "answer": 1,
+   "explain": "−ln(4/(4 + 1 + 1)) = −ln(2/3) = <b>0.405</b>. Mẫu số gồm cả positive lẫn mọi negative. Bẫy: 0.223 = −ln(4/5) là chỉ tính một negative."
+  },
+  {
+   "id": 27,
+   "topic": "SSL",
+   "q": "Which two operations on the teacher outputs help DINO avoid collapse?",
+   "options": [
+    "Clipping and label smoothing",
+    "Masking and pixel reconstruction",
+    "Centering and sharpening",
+    "Queueing and hard-negative mining"
+   ],
+   "answer": 2,
+   "explain": "<b>Centering</b> ngăn một chiều lấn át, <b>sharpening</b> (temperature thấp) ngăn output thành phân phối đều. Hai tác dụng ngược nhau nên phải dùng cả hai. DINO không cần negative."
+  },
+  {
+   "id": 28,
+   "topic": "Segmentation",
+   "q": "For one class, TP = 60, FP = 20 and FN = 20 pixels. What is the Dice score?",
+   "options": [
+    "0.60",
+    "0.86",
+    "0.50",
+    "0.75"
+   ],
+   "answer": 3,
+   "explain": "2·60/(2·60 + 20 + 20) = 120/160 = <b>0.75</b>. Bẫy: 0.60 = 60/100 là IoU. TN không nằm trong cả hai công thức."
+  },
+  {
+   "id": 29,
+   "topic": "Segmentation",
+   "q": "Two cars stand side by side and touch in the image. How does <b>semantic</b> segmentation label them?",
+   "options": [
+    "Each car gets its own instance identifier",
+    "Only the car closest to the camera is labelled",
+    "All pixels of both cars get the same class label",
+    "The border between the cars becomes a new class"
+   ],
+   "answer": 2,
+   "explain": "Semantic chỉ hỏi \"pixel này là class gì\", nên hai xe <b>chung một nhãn</b>. Muốn tách từng xe thì cần instance hoặc panoptic segmentation."
+  },
+  {
+   "id": 30,
+   "topic": "Segmentation",
+   "q": "Panoptic evaluation gives SQ = 0.9 with TP = 8, FP = 4 and FN = 0. What is PQ?",
+   "options": [
+    "0.72",
+    "0.90",
+    "0.80",
+    "0.60"
+   ],
+   "answer": 0,
+   "explain": "RQ = 8/(8 + ½·4 + 0) = 0.8 → PQ = 0.9·0.8 = <b>0.72</b>. Bẫy: 0.60 là quên hệ số ½ của FP; 0.80 là RQ."
+  },
+  {
+   "id": 31,
+   "topic": "Detection",
+   "q": "A class has 2 ground-truth objects. Detections sorted by score are FP, TP, TP. What is AP, using the interpolated (monotone) precision envelope and the area under the PR curve?",
+   "options": [
+    "1.000",
+    "0.667",
+    "0.583",
+    "0.500"
+   ],
+   "answer": 1,
+   "explain": "Precision tại hai TP là 1/2 và 2/3. Envelope lấy max về phía phải: tại recall 0.5 cũng thành 2/3 → AP = 0.5·2/3 + 0.5·2/3 = <b>0.667</b>. Bẫy: 0.583 là không dùng envelope."
+  },
+  {
+   "id": 32,
+   "topic": "Detection",
+   "q": "On a feature map with stride 16, a cell is at row i = 3 and column j = 5 (counting from 0). Where is its centre (x, y) in the image?",
+   "options": [
+    "(80, 48)",
+    "(88, 56)",
+    "(56, 88)",
+    "(96, 64)"
+   ],
+   "answer": 1,
+   "explain": "x = (j + 0.5)·s = 5.5·16 = 88; y = (i + 0.5)·s = 3.5·16 = 56 → <b>(88, 56)</b>. Bẫy: (56, 88) là đảo hàng và cột; (80, 48) là quên +0.5."
+  },
+  {
+   "id": 33,
+   "topic": "Detection",
+   "q": "A DFL branch predicts probabilities 0.2, 0.5 and 0.3 for bins 2, 3 and 4 (all other bins are 0). What offset is decoded?",
+   "options": [
+    "3.1",
+    "3.5",
+    "2.9",
+    "3.0"
+   ],
+   "answer": 0,
+   "explain": "Lấy kỳ vọng: 2·0.2 + 3·0.5 + 4·0.3 = 0.4 + 1.5 + 1.2 = <b>3.1</b>. Bẫy: 3.0 là lấy bin có xác suất cao nhất (argmax)."
+  },
+  {
+   "id": 34,
+   "topic": "Generative",
+   "q": "A VAE has a 2-dimensional latent with μ = (1, 2) and σ = (1, 1). The prior is N(0, I). What is the KL term?",
+   "options": [
+    "5.0",
+    "4.5",
+    "1.5",
+    "2.5"
+   ],
+   "answer": 3,
+   "explain": "Mỗi chiều ½(μ² + σ² − 1 − ln σ²): 0.5 và 2, <b>cộng lại</b> = <b>2.5</b>. Bẫy: 5.0 là quên ½; 4.5 = ½·3² là cộng μ trước rồi mới bình phương."
+  },
+  {
+   "id": 35,
+   "topic": "Generative",
+   "q": "Early in GAN training D(G(z)) = 0.01. Compare the gradient sizes with respect to the logit of D for the saturating loss log(1 − D) and the non-saturating loss −log D.",
+   "options": [
+    "0.50 versus 0.50",
+    "0.99 versus 0.01",
+    "0.01 versus 0.99",
+    "0.01 versus 100"
+   ],
+   "answer": 2,
+   "explain": "Với D = σ(a): |∂log(1 − D)/∂a| = D = <b>0.01</b>; |∂(−log D)/∂a| = 1 − D = <b>0.99</b>. Vì vậy dùng non-saturating để G học được lúc đầu. Bẫy: 100 = 1/D là đạo hàm theo D, không phải theo logit."
+  },
+  {
+   "id": 36,
+   "topic": "Generative",
+   "q": "The real and generated distributions do not overlap at all. With the optimal discriminator, what is the value of E[log D(x)] + E[log(1 − D(G(z)))]?",
+   "options": [
+    "−log 4",
+    "log 2",
+    "−log 2",
+    "0"
+   ],
+   "answer": 3,
+   "explain": "D* tách được hoàn toàn: D = 1 với thật, 0 với giả → log 1 + log 1 = <b>0</b>. Khớp với −log 4 + 2·JS, vì JS lớn nhất là log 2. Bẫy: −log 4 là lúc hai phân phối <b>trùng nhau</b>."
+  },
+  {
+   "id": 37,
+   "topic": "Generative",
+   "q": "In one DDPM training step, how is the timestep t handled for each image?",
+   "options": [
+    "All T steps are run in order, and the losses are added up",
+    "One random t is drawn, and x<sub>t</sub> is computed directly from x₀",
+    "The U-Net predicts the best t before the noise is added",
+    "The last step T is always used, since it has the most noise"
+   ],
+   "answer": 1,
+   "explain": "Nhờ công thức đóng, nhảy thẳng từ x₀ tới x_t nên mỗi mẫu chỉ cần <b>một t ngẫu nhiên</b>. Lặp qua T bước là chuyện của lúc <b>sinh ảnh</b>."
+  },
+  {
+   "id": 38,
+   "topic": "LLM",
+   "q": "The logits of two tokens are [ln 9, 0]. What probability does the first token get at temperature T = 2?",
+   "options": [
+    "0.500",
+    "0.900",
+    "0.750",
+    "0.988"
+   ],
+   "answer": 2,
+   "explain": "Chia T: ln 9/2 = ln 3 → 3/(3 + 1) = <b>0.75</b>. Với T = 1 là 0.9, với T = 0.5 là 81/82 = 0.988. T lớn làm phân phối phẳng hơn."
+  },
+  {
+   "id": 39,
+   "topic": "LLM",
+   "q": "A model has 7 billion parameters stored in FP16. About how much memory do the weights need (1 GB = 10⁹ bytes)?",
+   "options": [
+    "14 GB",
+    "7 GB",
+    "28 GB",
+    "3.5 GB"
+   ],
+   "answer": 0,
+   "explain": "FP16 = 2 byte mỗi param → 7·2 = <b>14 GB</b>. FP32 là 28, INT8 là 7, 4-bit là 3.5. Chưa tính KV-cache, activation hay optimizer."
+  },
+  {
+   "id": 40,
+   "topic": "Multimodal",
+   "q": "How does the SigLIP training loss differ from the CLIP loss?",
+   "options": [
+    "It removes all negative pairs and keeps only the matched pairs",
+    "It compares images only with images and texts only with texts",
+    "It replaces the image encoder with a decoder that generates captions",
+    "It scores each image–text pair with a sigmoid instead of a softmax over the batch"
+   ],
+   "answer": 3,
+   "explain": "SigLIP coi mỗi cặp là một bài toán <b>nhị phân</b> (khớp hay không), nên bớt phụ thuộc batch size. Các cặp negative vẫn được dùng."
+  }
+ ]
+}

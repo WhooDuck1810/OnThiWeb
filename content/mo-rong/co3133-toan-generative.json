@@ -1,0 +1,321 @@
+{
+ "type": "quiz",
+ "id": "co3133-toan-generative",
+ "title": "CO3133 – Toán VAE / GAN / Diffusion",
+ "course": "CO3133",
+ "minutes": 40,
+ "questions": [
+  {
+   "id": 1,
+   "topic": "VAE",
+   "q": "For one latent dimension, q(z|x) = N(μ = 1, σ² = 4) and the prior is N(0, 1). What is KL(q ‖ p) (natural log)?",
+   "options": [
+    "1.653",
+    "0.807",
+    "2.614",
+    "1.307"
+   ],
+   "answer": 3,
+   "explain": "½(μ² + σ² − 1 − ln σ²) = ½(1 + 4 − 1 − 1.386) = <b>1.307</b>. Bẫy: 2.614 là quên ½; 1.653 là dùng ln σ thay vì ln σ²; 0.807 là quên μ²."
+  },
+  {
+   "id": 2,
+   "topic": "VAE",
+   "q": "A VAE encoder outputs log σ² = −2 for one latent dimension. What is σ?",
+   "options": [
+    "1.414",
+    "0.135",
+    "0.607",
+    "0.368"
+   ],
+   "answer": 3,
+   "explain": "σ = exp(½·log σ²) = e⁻¹ = <b>0.368</b>. Bẫy: 0.135 = e⁻² là σ², quên nhân ½."
+  },
+  {
+   "id": 3,
+   "topic": "VAE",
+   "q": "The encoder outputs μ = 1.5 and log σ² = ln 4. The sampled noise is ε = −0.5. What is z with the reparameterization trick?",
+   "options": [
+    "−0.5",
+    "2.5",
+    "1.0",
+    "0.5"
+   ],
+   "answer": 3,
+   "explain": "σ = √4 = 2 → z = μ + σ·ε = 1.5 + 2·(−0.5) = <b>0.5</b>. Bẫy: −0.5 là dùng σ² = 4 thay cho σ; 2.5 là sai dấu ε."
+  },
+  {
+   "id": 4,
+   "topic": "VAE",
+   "q": "The ELBO derivation turns log E<sub>q</sub>[p(x, z)/q(z|x)] into a lower bound. Which fact justifies this step?",
+   "options": [
+    "log is linear, so log E[Y] = E[log Y]",
+    "log is concave, so log E[Y] ≥ E[log Y]",
+    "log is convex, so log E[Y] ≤ E[log Y]",
+    "KL is symmetric, so KL(q ‖ p) = KL(p ‖ q)"
+   ],
+   "answer": 1,
+   "explain": "Đây là <b>bất đẳng thức Jensen</b>. log lõm (concave) nên log của trung bình ≥ trung bình của log, vì vậy ta được cận <b>dưới</b>. KL thì không đối xứng."
+  },
+  {
+   "id": 5,
+   "topic": "VAE",
+   "q": "For an image x, log p(x) = −90 and KL(q(z|x) ‖ p(z|x)) = 5. What is the ELBO?",
+   "options": [
+    "−85",
+    "−90",
+    "−95",
+    "−18"
+   ],
+   "answer": 2,
+   "explain": "log p(x) = ELBO + KL(q ‖ posterior thật) → ELBO = −90 − 5 = <b>−95</b>. KL ≥ 0 nên ELBO không bao giờ lớn hơn log p(x); thấy −85 là loại ngay."
+  },
+  {
+   "id": 6,
+   "topic": "VAE",
+   "q": "For one sample, E<sub>q</sub>[log p(x|z)] = −80 and KL(q(z|x) ‖ p(z)) = 12. What loss does a β-VAE with β = 4 minimize?",
+   "options": [
+    "128",
+    "92",
+    "368",
+    "32"
+   ],
+   "answer": 0,
+   "explain": "Loss = −E[log p(x|z)] + β·KL = 80 + 4·12 = <b>128</b>. Bẫy: 92 là VAE thường (β = 1); 32 là sai dấu của KL; 368 là nhân β vào cả hai phần."
+  },
+  {
+   "id": 7,
+   "topic": "VAE",
+   "q": "The KL term for one dimension is ½(μ² + σ² − 1 − ln σ²). At μ = 3 and σ = 1, what is its derivative with respect to μ?",
+   "options": [
+    "6",
+    "1.5",
+    "4.5",
+    "3"
+   ],
+   "answer": 3,
+   "explain": "∂/∂μ (½μ²) = μ = <b>3</b>. Gradient này kéo μ về 0, mạnh dần khi μ xa 0. Bẫy: 4.5 là giá trị của KL; 6 là quên ½."
+  },
+  {
+   "id": 8,
+   "topic": "VAE",
+   "q": "When is the ELBO exactly equal to log p(x)?",
+   "options": [
+    "When σ is zero in every latent dimension",
+    "When q(z|x) equals the true posterior p(z|x)",
+    "When the reconstruction error is zero",
+    "When q(z|x) equals the prior p(z)"
+   ],
+   "answer": 1,
+   "explain": "Khoảng hở là KL(q(z|x) ‖ <b>p(z|x)</b>), bằng 0 khi q trùng posterior thật. Bẫy hay gặp: q bằng <b>prior</b> chỉ làm số hạng KL bên trong ELBO bằng 0, không làm hết khoảng hở."
+  },
+  {
+   "id": 9,
+   "topic": "GAN",
+   "q": "For one real and one fake image, D(x) = 0.9 and D(G(z)) = 0.2. What is log D(x) + log(1 − D(G(z))) (natural log)?",
+   "options": [
+    "−0.329",
+    "−1.715",
+    "−0.105",
+    "−0.223"
+   ],
+   "answer": 0,
+   "explain": "ln 0.9 + ln(1 − 0.2) = −0.105 − 0.223 = <b>−0.329</b>. Bẫy: −1.715 là dùng ln 0.2 thay cho ln 0.8. D muốn giá trị này tăng về 0."
+  },
+  {
+   "id": 10,
+   "topic": "GAN",
+   "q": "The generator uses the non-saturating loss −log D(G(z)). What is the loss when D(G(z)) = 0.2 (natural log)?",
+   "options": [
+    "1.609",
+    "0.223",
+    "0.693",
+    "0.800"
+   ],
+   "answer": 0,
+   "explain": "−ln 0.2 = <b>1.609</b>. Loss lớn vì D đang nhận ra ảnh giả. Bẫy: 0.223 = −ln 0.8 là phần loss của D trên ảnh giả."
+  },
+  {
+   "id": 11,
+   "topic": "GAN",
+   "q": "At some point x, p<sub>data</sub>(x) = 0.3 and p<sub>g</sub>(x) = 0.7. What does the optimal discriminator output?",
+   "options": [
+    "0.70",
+    "0.50",
+    "0.30",
+    "0.43"
+   ],
+   "answer": 2,
+   "explain": "D* = p_data/(p_data + p_g) = 0.3/1.0 = <b>0.30</b>. Bẫy: 0.43 = 0.3/0.7 là quên cộng p_data ở mẫu; 0.70 là đảo tử số."
+  },
+  {
+   "id": 12,
+   "topic": "GAN",
+   "q": "The optimal discriminator outputs D*(x) = 0.8 at a point x. What is the ratio p<sub>g</sub>(x) / p<sub>data</sub>(x)?",
+   "options": [
+    "0.20",
+    "0.80",
+    "0.25",
+    "4.00"
+   ],
+   "answer": 2,
+   "explain": "D* = 1/(1 + p_g/p_data) → p_g/p_data = 1/0.8 − 1 = <b>0.25</b>. Tức là ở đây ảnh thật nhiều gấp 4 lần. Bẫy: 4.00 là tỉ lệ ngược lại."
+  },
+  {
+   "id": 13,
+   "topic": "GAN",
+   "q": "For fixed x, D maximizes a·log D + b·log(1 − D), with a = p<sub>data</sub>(x) and b = p<sub>g</sub>(x). Which equation gives the optimum?",
+   "options": [
+    "a/D = −b/(1 − D)",
+    "a·log D = b·log(1 − D)",
+    "a/D = b/(1 − D)",
+    "a·D = b·(1 − D)"
+   ],
+   "answer": 2,
+   "explain": "Đạo hàm: a/D − b/(1 − D) = 0 → a/D = b/(1 − D) → a(1 − D) = bD → <b>D* = a/(a + b)</b>. Dấu trừ có sẵn vì đạo hàm của log(1 − D) là −1/(1 − D)."
+  },
+  {
+   "id": 14,
+   "topic": "GAN",
+   "q": "With the optimal discriminator, the GAN objective equals −log 4 + 2·JS(p<sub>data</sub> ‖ p<sub>g</sub>). Its value is −1.0. What is JS (natural log)?",
+   "options": [
+    "0.693",
+    "0.193",
+    "0.386",
+    "1.193"
+   ],
+   "answer": 1,
+   "explain": "JS = (−1.0 + 1.386)/2 = <b>0.193</b>. Bẫy: 0.386 là quên chia 2. JS luôn nằm từ 0 đến ln 2 ≈ 0.693, nên 1.193 loại ngay."
+  },
+  {
+   "id": 15,
+   "topic": "GAN",
+   "q": "Let D = σ(a), where a is the logit, and L = −log D. What is ∂L/∂a when D = 0.8?",
+   "options": [
+    "−1.25",
+    "−0.20",
+    "0.20",
+    "−0.80"
+   ],
+   "answer": 1,
+   "explain": "∂L/∂a = −(1 − D) = <b>−0.20</b>. Bẫy: −1.25 = −1/D là ∂L/∂D, còn thiếu nhân σ′ = D(1 − D) = 0.16. Dấu âm nghĩa là tăng a thì loss giảm."
+  },
+  {
+   "id": 16,
+   "topic": "GAN",
+   "q": "Over two outcomes, p<sub>data</sub> = (0.5, 0.5) and p<sub>g</sub> = (1, 0). What is the Jensen–Shannon divergence JS = ½KL(p<sub>data</sub> ‖ m) + ½KL(p<sub>g</sub> ‖ m), with m the average of the two (natural log)?",
+   "options": [
+    "0.693",
+    "0.216",
+    "0.144",
+    "0.431"
+   ],
+   "answer": 1,
+   "explain": "m = (0.75, 0.25). KL(p_data ‖ m) = ½ln(0.5/0.75) + ½ln(0.5/0.25) = 0.144; KL(p_g ‖ m) = ln(1/0.75) = 0.288. Trung bình = <b>0.216</b>. Bẫy: 0.431 là quên ½. Đây là mode collapse thu nhỏ: G chỉ sinh một trong hai loại."
+  },
+  {
+   "id": 17,
+   "topic": "Diffusion",
+   "q": "A DDPM has ᾱ<sub>t</sub> = 0.64. With x₀ = 2 and ε = −1, what is x<sub>t</sub>?",
+   "options": [
+    "0.92",
+    "1.28",
+    "2.20",
+    "1.00"
+   ],
+   "answer": 3,
+   "explain": "√0.64·2 + √0.36·(−1) = 1.6 − 0.6 = <b>1.00</b>. Bẫy: 0.92 = 1.28 − 0.36 là quên lấy căn; 2.20 là sai dấu ε."
+  },
+  {
+   "id": 18,
+   "topic": "Diffusion",
+   "q": "One forward step is x<sub>t</sub> = √(1 − β<sub>t</sub>)·x<sub>t−1</sub> + √β<sub>t</sub>·ε. With β<sub>t</sub> = 0.19, x<sub>t−1</sub> = 1 and ε = 1, what is x<sub>t</sub>?",
+   "options": [
+    "1.090",
+    "1.000",
+    "1.246",
+    "1.336"
+   ],
+   "answer": 3,
+   "explain": "√0.81 + √0.19 = 0.9 + 0.436 = <b>1.336</b>. Bẫy: 1.090 = 0.9 + 0.19 là quên căn ở β; 1.000 = 0.81 + 0.19 là quên cả hai căn."
+  },
+  {
+   "id": 19,
+   "topic": "Diffusion",
+   "q": "At step t, ᾱ<sub>t</sub> = 0.36 and x<sub>t</sub> = 1.4. The network predicts ε̂ = 1. What is the implied estimate of x₀?",
+   "options": [
+    "1.00",
+    "2.11",
+    "3.67",
+    "0.60"
+   ],
+   "answer": 0,
+   "explain": "Đảo công thức: x̂₀ = (x_t − √(1 − ᾱ_t)·ε̂)/√ᾱ_t = (1.4 − 0.8)/0.6 = <b>1.00</b>. Bẫy: 0.60 là quên chia √ᾱ_t; 2.11 là quên lấy căn; 3.67 là cộng thay vì trừ."
+  },
+  {
+   "id": 20,
+   "topic": "Diffusion",
+   "q": "A toy DDPM uses β = 0.5 at each of its 4 steps. What is ᾱ₄?",
+   "options": [
+    "0.0625",
+    "0.1250",
+    "0.9375",
+    "0.5000"
+   ],
+   "answer": 0,
+   "explain": "α = 1 − 0.5 = 0.5, ᾱ₄ = 0.5⁴ = <b>0.0625</b>. ᾱ là <b>tích</b> của mọi α. Bẫy: 0.9375 = 1 − ᾱ₄ là variance của noise; 0.1250 là mới 3 bước."
+  },
+  {
+   "id": 21,
+   "topic": "Diffusion",
+   "q": "The signal-to-noise ratio of x<sub>t</sub> is defined as ᾱ<sub>t</sub>/(1 − ᾱ<sub>t</sub>). What is it when ᾱ<sub>t</sub> = 0.8, and how does it change as t grows?",
+   "options": [
+    "4, and it increases",
+    "0.25, and it decreases",
+    "4, and it decreases",
+    "0.25, and it increases"
+   ],
+   "answer": 2,
+   "explain": "0.8/0.2 = <b>4</b>. t tăng thì ᾱ_t giảm, tín hiệu yếu đi và noise mạnh lên, nên SNR <b>giảm</b> dần về 0."
+  },
+  {
+   "id": 22,
+   "topic": "Diffusion",
+   "q": "The data x₀ has mean 0 and variance 1, and ε ~ N(0, 1) is independent of x₀. What is the variance of x<sub>t</sub> when ᾱ<sub>t</sub> = 0.3?",
+   "options": [
+    "1.00",
+    "0.30",
+    "1.38",
+    "0.70"
+   ],
+   "answer": 0,
+   "explain": "Var = ᾱ_t·1 + (1 − ᾱ_t)·1 = 0.3 + 0.7 = <b>1.00</b> với mọi t. Hệ số có căn, bình phương lên cộng lại bằng 1, nên gọi là variance-preserving. Bẫy: 1.38 = √0.3 + √0.7 là cộng hai hệ số."
+  },
+  {
+   "id": 23,
+   "topic": "Diffusion",
+   "q": "For a 2-pixel image the true noise is ε = (1, −1) and the network predicts ε̂ = (0.5, 0). What is the mean squared error used as the simplified DDPM loss?",
+   "options": [
+    "1.250",
+    "0.250",
+    "0.625",
+    "0.750"
+   ],
+   "answer": 2,
+   "explain": "(0.5² + (−1)²)/2 = 1.25/2 = <b>0.625</b>. Bẫy: 1.250 là quên chia số pixel; 0.750 là MAE."
+  },
+  {
+   "id": 24,
+   "topic": "Diffusion",
+   "q": "The DDPM reverse mean is μ = (1/√α<sub>t</sub>)·(x<sub>t</sub> − β<sub>t</sub>/√(1 − ᾱ<sub>t</sub>)·ε̂). With α<sub>t</sub> = 0.64, ᾱ<sub>t</sub> = 0.51, x<sub>t</sub> = 1 and ε̂ = 0.7, what is μ?",
+   "options": [
+    "0.51",
+    "0.80",
+    "0.64",
+    "1.25"
+   ],
+   "answer": 1,
+   "explain": "β_t = 0.36; √(1 − 0.51) = 0.7 → 1 − (0.36/0.7)·0.7 = 0.64; chia √0.64 = 0.8 → <b>0.80</b>. Bẫy: 0.64 là quên chia √α_t; 0.51 là nhân thay vì chia; 1.25 là quên trừ noise."
+  }
+ ]
+}

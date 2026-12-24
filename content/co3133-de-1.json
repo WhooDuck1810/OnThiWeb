@@ -1,0 +1,790 @@
+{
+ "type": "quiz",
+ "id": "co3133-de-1",
+ "title": "CO3133 Deep Learning – Đề luyện 1",
+ "course": "CO3133",
+ "minutes": 90,
+ "questions": [
+  {
+   "id": 1,
+   "topic": "Basics",
+   "q": "An image can carry any subset of 5 tags at the same time. Which PyTorch output layer and loss fit this task?",
+   "options": [
+    "<code>Linear(d, 5)</code> + <code>Softmax</code> + <code>NLLLoss</code>",
+    "<code>Linear(d, 1)</code> + <code>MSELoss</code>",
+    "<code>Linear(d, 5)</code> + <code>BCEWithLogitsLoss</code>",
+    "<code>Linear(d, 5)</code> + <code>CrossEntropyLoss</code>"
+   ],
+   "answer": 2,
+   "explain": "Nhiều nhãn cùng lúc = <b>multi-label</b> → mỗi nhãn là một bài toán nhị phân riêng → sigmoid + BCE. Softmax ép tổng xác suất bằng 1 nên các nhãn tranh nhau. <code>BCEWithLogitsLoss</code> đã có sigmoid bên trong."
+  },
+  {
+   "id": 2,
+   "topic": "Basics",
+   "q": "Targets are y = [1, 2, 3, 4] and predictions are ŷ = [1, 3, 3, 2]. What is the MSE?",
+   "options": [
+    "1.25",
+    "1.12",
+    "0.75",
+    "5.00"
+   ],
+   "answer": 0,
+   "explain": "Sai số: 0, −1, 0, 2 → bình phương 0, 1, 0, 4 → tổng 5, chia 4 = <b>1.25</b>. Bẫy: 0.75 là MAE, 1.12 là RMSE, 5 là SSE chưa chia n."
+  },
+  {
+   "id": 3,
+   "topic": "Basics",
+   "q": "A 4-class softmax model gives the true class probability 0.2. What is the cross-entropy loss (natural log) for this sample?",
+   "options": [
+    "0.800",
+    "1.609",
+    "0.223",
+    "0.699"
+   ],
+   "answer": 1,
+   "explain": "CE chỉ nhìn xác suất của lớp đúng: −ln(0.2) = <b>1.609</b>. Bẫy: 0.223 = −ln(0.8); 0.699 là log cơ số 10; 0.8 = 1 − p."
+  },
+  {
+   "id": 4,
+   "topic": "Basics",
+   "q": "A binary classifier gives TP = 30, FP = 10, FN = 20, TN = 40. What is the F1-score?",
+   "options": [
+    "0.667",
+    "0.600",
+    "0.700",
+    "0.750"
+   ],
+   "answer": 0,
+   "explain": "P = 30/40 = 0.75; R = 30/50 = 0.6; F1 = 2·0.75·0.6/1.35 = <b>0.667</b>. Tính nhanh: 2TP/(2TP+FP+FN) = 60/90. Bẫy: 0.70 là accuracy."
+  },
+  {
+   "id": 5,
+   "topic": "Basics",
+   "q": "A student computes the mean and std on the whole dataset, normalizes everything, then splits into train/val/test. What is the problem?",
+   "options": [
+    "The labels are no longer valid after scaling",
+    "The training set becomes too small to use",
+    "The validation loss can no longer be computed",
+    "Statistics of the test set leak into training"
+   ],
+   "answer": 3,
+   "explain": "Đây là <b>data leakage</b>. Mọi thống kê tiền xử lý (mean, std, encoder) chỉ được fit trên <b>train</b>, rồi áp dụng y nguyên cho val/test."
+  },
+  {
+   "id": 6,
+   "topic": "Basics",
+   "q": "Training loss is 0.02 and still falling, while validation loss is 0.90 and rising. Which action is most appropriate?",
+   "options": [
+    "Add more layers and hidden units",
+    "Move test samples into training",
+    "Remove dropout and train longer",
+    "Add augmentation and weight decay"
+   ],
+   "answer": 3,
+   "explain": "Train thấp, val cao và tăng = <b>overfitting</b> (variance cao) → thêm dữ liệu/augmentation, regularization, early stopping. Tăng sức chứa hay train lâu hơn chỉ làm nặng thêm."
+  },
+  {
+   "id": 7,
+   "topic": "Training",
+   "q": "Let t = x₁ + x₂ and y = w·t² + b, with w = 3, x₁ = 1, x₂ = 1, b = 5. What is ∂y/∂x₁?",
+   "options": [
+    "17",
+    "4",
+    "6",
+    "12"
+   ],
+   "answer": 3,
+   "explain": "Chain rule: ∂y/∂t = w·2t = 3·2·2 = 12; ∂t/∂x₁ = 1 → <b>12</b>. Quên nhân w sẽ ra 4 (đúng lỗi trong slide trang 23). 17 là giá trị y."
+  },
+  {
+   "id": 8,
+   "topic": "Training",
+   "q": "Momentum uses v ← μv + g and θ ← θ − ηv. With μ = 0.9, η = 0.1, v₀ = 0, θ₀ = 0 and gradient g = 1 at both steps, what is θ after two steps?",
+   "options": [
+    "−0.20",
+    "−0.19",
+    "−0.29",
+    "−0.10"
+   ],
+   "answer": 2,
+   "explain": "Bước 1: v = 1, θ = −0.1. Bước 2: v = 0.9 + 1 = 1.9, θ = −0.1 − 0.19 = <b>−0.29</b>. SGD thường chỉ được −0.20: momentum tích luỹ nên đi nhanh hơn."
+  },
+  {
+   "id": 9,
+   "topic": "Training",
+   "q": "Why does Adam divide m by (1 − β₁ᵗ) and v by (1 − β₂ᵗ)?",
+   "options": [
+    "Weight decay must be separated from the gradient",
+    "The gradients must be clipped to have unit norm",
+    "The learning rate must decay to zero at the end of training",
+    "m and v start at zero, so early estimates are too small"
+   ],
+   "answer": 3,
+   "explain": "Đó là <b>bias correction</b>: m, v khởi tạo bằng 0 nên các bước đầu bị kéo về 0. Khi t lớn, 1 − βᵗ → 1 và phép sửa không còn tác dụng."
+  },
+  {
+   "id": 10,
+   "topic": "Training",
+   "q": "What is the main difference between AdamW and Adam with an L2 penalty in the loss?",
+   "options": [
+    "AdamW removes the second-moment estimate from the update",
+    "AdamW applies weight decay separately from the adaptive gradient step",
+    "AdamW uses the full dataset to compute each gradient",
+    "AdamW applies weight decay only to the bias parameters"
+   ],
+   "answer": 1,
+   "explain": "AdamW <b>tách weight decay</b> (decoupled): θ ← (1 − ηλ)θ − bước Adam. Nếu để L2 trong loss, phần phạt bị chia cho √v nên mỗi tham số bị phạt khác nhau."
+  },
+  {
+   "id": 11,
+   "topic": "Training",
+   "q": "The training set has 50,000 samples, batch size 128, and <code>drop_last=False</code>. How many parameter updates are made in 10 epochs?",
+   "options": [
+    "3900",
+    "3906",
+    "3910",
+    "391"
+   ],
+   "answer": 2,
+   "explain": "50000/128 = 390.6 → làm tròn <b>lên</b> 391 iteration mỗi epoch × 10 = <b>3910</b>. Nếu <code>drop_last=True</code> thì 390 × 10 = 3900."
+  },
+  {
+   "id": 12,
+   "topic": "Training",
+   "q": "Ignoring the weights, what is the largest factor by which a gradient can be scaled after passing back through 4 sigmoid activations?",
+   "options": [
+    "0.2500",
+    "1.0000",
+    "0.0039",
+    "0.0625"
+   ],
+   "answer": 2,
+   "explain": "σ′ = σ(1 − σ) ≤ 0.25. Qua 4 lớp: 0.25⁴ = <b>0.0039</b> → <b>vanishing gradient</b>. ReLU có đạo hàm 1 ở vùng dương nên đỡ hơn nhiều."
+  },
+  {
+   "id": 13,
+   "topic": "CNN",
+   "q": "Input shape is (B, 3, 64, 64). What is the output shape of <code>nn.Conv2d(3, 32, kernel_size=5, stride=2, padding=2)</code>?",
+   "options": [
+    "(B, 32, 32, 32)",
+    "(B, 32, 30, 30)",
+    "(B, 32, 31, 31)",
+    "(B, 3, 32, 32)"
+   ],
+   "answer": 0,
+   "explain": "H = ⌊(64 + 4 − 5)/2⌋ + 1 = ⌊31.5⌋ + 1 = <b>32</b>. Quên +1 sẽ ra 31; quên padding ra 30. Số kênh ra = số filter = 32."
+  },
+  {
+   "id": 14,
+   "topic": "CNN",
+   "q": "How many learnable parameters does <code>nn.Conv2d(16, 32, kernel_size=3)</code> have (default bias)?",
+   "options": [
+    "4640",
+    "4608",
+    "4624",
+    "320"
+   ],
+   "answer": 0,
+   "explain": "C_out·C_in·k² + C_out = 32·16·9 + 32 = 4608 + 32 = <b>4640</b>. Bias có 32 cái (mỗi filter một cái), không phải 16. Quên bias sẽ ra 4608."
+  },
+  {
+   "id": 15,
+   "topic": "CNN",
+   "q": "Three convolutions with kernel 3 are stacked, with strides 1, 2, 1 in that order. What is the receptive field of one final output unit?",
+   "options": [
+    "8",
+    "9",
+    "7",
+    "11"
+   ],
+   "answer": 1,
+   "explain": "RF += (k−1) × tích stride <b>trước đó</b>: 1+2·1 = 3; 3+2·1 = 5 (stride 2 chưa tính cho chính nó); 5+2·2 = <b>9</b>. Nếu mọi stride = 1 thì ra 7."
+  },
+  {
+   "id": 16,
+   "topic": "CNN",
+   "q": "A convolution has kernel 3, stride 1, dilation 4. Which padding keeps the spatial size unchanged?",
+   "options": [
+    "4",
+    "8",
+    "1",
+    "2"
+   ],
+   "answer": 0,
+   "explain": "k_eff = d(k−1)+1 = 9; padding = (k_eff − 1)/2 = d(k−1)/2 = <b>4</b>. Mẹo: với k = 3, stride 1 thì p = d."
+  },
+  {
+   "id": 17,
+   "topic": "CNN",
+   "q": "A feature map of size 16×16 enters <code>nn.ConvTranspose2d(C, C, kernel_size=4, stride=2, padding=1)</code>. What is the output size?",
+   "options": [
+    "34×34",
+    "32×32",
+    "30×30",
+    "31×31"
+   ],
+   "answer": 1,
+   "explain": "(H−1)s − 2p + (k−1) + op + 1 = 15·2 − 2 + 3 + 0 + 1 = <b>32</b>. Bộ k4 s2 p1 là cách phóng đôi rất hay gặp trong GAN và U-Net."
+  },
+  {
+   "id": 18,
+   "topic": "CNN",
+   "q": "A depthwise separable convolution maps 64 channels to 128 with a 3×3 kernel and no bias. How many parameters does it have?",
+   "options": [
+    "1152",
+    "8768",
+    "73728",
+    "8192"
+   ],
+   "answer": 1,
+   "explain": "Depthwise 64·9 = 576, pointwise 64·128 = 8192, tổng <b>8768</b>. Conv thường tốn 128·64·9 = 73728, gấp khoảng 8.4 lần. 8192 là quên phần depthwise."
+  },
+  {
+   "id": 19,
+   "topic": "CNN",
+   "q": "Which statement about a 1×1 convolution with stride 1 is correct?",
+   "options": [
+    "It has no learnable parameters, like pooling",
+    "It halves the height and width of the feature map",
+    "It mixes channels without enlarging the receptive field",
+    "It mixes neighbouring pixels without changing channels"
+   ],
+   "answer": 2,
+   "explain": "1×1 chỉ nhìn một vị trí nhưng trộn <b>tất cả kênh</b>; dùng để đổi số kênh (bottleneck, pointwise, head). RF cộng thêm (1−1)·j = 0."
+  },
+  {
+   "id": 20,
+   "topic": "CNN design",
+   "q": "For X of shape (B, C, H, W), over which axes does BatchNorm2d compute its mean in training mode?",
+   "options": [
+    "(C, H, W), separately for each sample",
+    "(B, H, W), separately for each channel",
+    "(H, W), separately for each sample and channel",
+    "(B, C), separately for each spatial position"
+   ],
+   "answer": 1,
+   "explain": "BN: gộp B, H, W → mỗi <b>kênh</b> một μ, σ. LN: gộp C, H, W mỗi mẫu. IN: gộp H, W mỗi (mẫu, kênh)."
+  },
+  {
+   "id": 21,
+   "topic": "CNN design",
+   "q": "PyTorch <code>nn.Dropout(p=0.2)</code> is in training mode. An activation of value 4.0 is kept. What value does it become?",
+   "options": [
+    "3.2",
+    "5.0",
+    "4.0",
+    "0.8"
+   ],
+   "answer": 1,
+   "explain": "Inverted dropout chia phần được giữ cho (1 − p): 4/0.8 = <b>5.0</b>, để kỳ vọng không đổi. Khi <code>eval()</code>, dropout không làm gì: giữ 4.0."
+  },
+  {
+   "id": 22,
+   "topic": "CNN design",
+   "q": "A residual block halves the spatial size and doubles the channels in its main branch. How should the shortcut be built?",
+   "options": [
+    "A dropout layer that removes the mismatched channels",
+    "An identity mapping, since addition broadcasts the shapes",
+    "A concatenation along the channel axis before the addition",
+    "A 1×1 convolution with stride 2 and the new channel count"
+   ],
+   "answer": 3,
+   "explain": "Phép cộng F(x) + x cần <b>cùng shape</b> → projection shortcut: conv 1×1, stride 2, số kênh mới. Concat là cách của DenseNet, không phải ResNet."
+  },
+  {
+   "id": 23,
+   "topic": "CNN design",
+   "q": "What does a Squeeze-and-Excitation (SE) block learn?",
+   "options": [
+    "One dilation rate per stage, used to enlarge the receptive field",
+    "One weight per channel, used to rescale that channel",
+    "One new kernel per layer, used to replace the 3×3 filter",
+    "One weight per pixel, used to rescale that position"
+   ],
+   "answer": 1,
+   "explain": "GAP nén (H, W) → FC giảm → FC tăng → sigmoid → nhân từng <b>kênh</b> với một số trong (0, 1): attention theo kênh, không đổi shape."
+  },
+  {
+   "id": 24,
+   "topic": "CNN design",
+   "q": "Which description matches the inverted residual block of MobileNetV2?",
+   "options": [
+    "3×3 standard → 3×3 standard → identity shortcut",
+    "1×1 expand → 3×3 depthwise → 1×1 linear projection",
+    "Parallel 1×1, 3×3, 5×5 branches → concatenation",
+    "1×1 reduce → 3×3 standard → 1×1 expand with ReLU"
+   ],
+   "answer": 1,
+   "explain": "Hẹp → <b>rộng</b> → hẹp, lớp chiếu cuối <b>tuyến tính</b> (không ReLU) để khỏi mất thông tin. Reduce → 3×3 → expand là bottleneck của ResNet; hai conv 3×3 là basic block; các nhánh song song rồi concat là Inception."
+  },
+  {
+   "id": 25,
+   "topic": "RNN",
+   "q": "An LSTM layer has input size 10 and hidden size 20. Using one bias vector per gate (as in the lecture formula), how many parameters does it have?",
+   "options": [
+    "1860",
+    "2480",
+    "620",
+    "2400"
+   ],
+   "answer": 1,
+   "explain": "Một RNN thường: 10·20 + 20² + 20 = 620. LSTM có 4 bộ (f, i, o, candidate) → 4 × 620 = <b>2480</b>; GRU ×3 = 1860. PyTorch in ra 2560 vì dùng hai vector bias mỗi cổng."
+  },
+  {
+   "id": 26,
+   "topic": "RNN",
+   "q": "In an LSTM, c<sub>t−1</sub> = 2.0, forget gate f = 0.5, input gate i = 1.0 and candidate g = 0.3. What is c<sub>t</sub>?",
+   "options": [
+    "0.8",
+    "1.0",
+    "1.3",
+    "2.3"
+   ],
+   "answer": 2,
+   "explain": "c_t = f·c_{t−1} + i·g = 0.5·2 + 1·0.3 = <b>1.3</b>. Quên nhân f sẽ ra 2.3. Lưu ý cổng output chỉ dùng cho h_t, không ảnh hưởng c_t."
+  },
+  {
+   "id": 27,
+   "topic": "RNN",
+   "q": "Why does an LSTM suffer less from vanishing gradients than a plain RNN?",
+   "options": [
+    "The cell state has an additive path whose gradient is scaled by the forget gate",
+    "The gradient is computed only at the first time step of the sequence",
+    "The hidden state is reset to zero at every time step of the sequence",
+    "The network uses different weights at every time step of the sequence"
+   ],
+   "answer": 0,
+   "explain": "∂c_t/∂c_{t−1} ≈ f_t: nếu f ≈ 1 gradient đi xa gần như nguyên vẹn. RNN thường phải nhân liên tiếp W_hᵀ và tanh′. Trọng số vẫn <b>dùng chung</b> mọi bước."
+  },
+  {
+   "id": 28,
+   "topic": "RNN",
+   "q": "What is the shape of <code>out</code>?",
+   "options": [
+    "(8, 128)",
+    "(30, 8, 128)",
+    "(8, 30, 128)",
+    "(8, 30, 64)"
+   ],
+   "answer": 2,
+   "explain": "<code>batch_first=True</code> → (B, T, đặc trưng); hai chiều nên đặc trưng = 2 × 64 = <b>128</b>. <code>h_n</code> thì có shape (2, 8, 64), không theo batch_first.",
+   "code": "rnn = nn.LSTM(16, 64, batch_first=True, bidirectional=True)\nout, (h, c) = rnn(torch.randn(8, 30, 16))"
+  },
+  {
+   "id": 29,
+   "topic": "Transformer",
+   "q": "Why are attention scores divided by √d<sub>k</sub>?",
+   "options": [
+    "To make every row of the attention matrix sum to exactly one",
+    "To prevent each token from attending to future positions",
+    "To reduce the number of parameters in the Q and K projections",
+    "To keep the score variance near 1 so that softmax does not saturate"
+   ],
+   "answer": 3,
+   "explain": "Var(q·k) ≈ d_k. Điểm quá lớn → softmax gần one-hot → gradient ≈ 0. Chia √d_k đưa phương sai về ≈ 1. Tổng hàng bằng 1 là do softmax; chặn tương lai là do mask."
+  },
+  {
+   "id": 30,
+   "topic": "Transformer",
+   "q": "After scaling, a query has scores [0, ln 3] for two tokens whose (scalar) values are 4 and 8. What is the attention output?",
+   "options": [
+    "12",
+    "6",
+    "5",
+    "7"
+   ],
+   "answer": 3,
+   "explain": "softmax: e⁰ = 1, e^{ln3} = 3 → trọng số 0.25 và 0.75. Output = 0.25·4 + 0.75·8 = <b>7</b>. Output luôn nằm giữa các value (trung bình có trọng số) nên 12 chắc chắn sai."
+  },
+  {
+   "id": 31,
+   "topic": "Transformer",
+   "q": "In a 5-token sequence with a causal mask, which tokens can token 3 attend to (counting from 1)?",
+   "options": [
+    "Tokens 1, 2",
+    "Tokens 3, 4, 5",
+    "Tokens 4, 5",
+    "Tokens 1, 2, 3"
+   ],
+   "answer": 3,
+   "explain": "Causal mask chặn j > i, nên token 3 nhìn 1, 2 và <b>chính nó</b>. Ma trận attention là tam giác dưới, gồm cả đường chéo."
+  },
+  {
+   "id": 32,
+   "topic": "Transformer",
+   "q": "A multi-head attention layer has d<sub>model</sub> = 256, 8 heads, and no bias. How many parameters are in W<sup>Q</sup>, W<sup>K</sup>, W<sup>V</sup>, W<sup>O</sup> together?",
+   "options": [
+    "32,768",
+    "2,097,152",
+    "196,608",
+    "262,144"
+   ],
+   "answer": 3,
+   "explain": "4·d² = 4·65536 = <b>262,144</b>, <b>không phụ thuộc số head</b> vì d_k = d/h. 196,608 là quên W^O; 2,097,152 là nhân nhầm thêm 8."
+  },
+  {
+   "id": 33,
+   "topic": "Transformer",
+   "q": "Input X has shape (4, 100, 512) and self-attention uses 8 heads. What is the shape of the attention weights, one matrix per head?",
+   "options": [
+    "(4, 100, 100, 512)",
+    "(4, 8, 100, 64)",
+    "(4, 8, 100, 100)",
+    "(4, 8, 64, 64)"
+   ],
+   "answer": 2,
+   "explain": "Mỗi head có ma trận n × n: <b>(B, h, n, n)</b>. (4, 8, 100, 64) là shape của Q, K, V. Bộ nhớ tăng theo O(B·h·n²)."
+  },
+  {
+   "id": 34,
+   "topic": "Transformer",
+   "q": "A ViT splits a 256×256 image into 16×16 patches and adds one [CLS] token. What is the sequence length?",
+   "options": [
+    "197",
+    "17",
+    "256",
+    "257"
+   ],
+   "answer": 3,
+   "explain": "(256/16)² = 16² = 256 patch, cộng [CLS] = <b>257</b>. 197 là đáp án cho ảnh 224×224 — đề hay đổi kích thước để bẫy người học thuộc."
+  },
+  {
+   "id": 35,
+   "topic": "Transformer",
+   "q": "Which pairing of model, architecture and pretraining objective is correct?",
+   "options": [
+    "GPT: encoder-only, next-token prediction",
+    "BERT: encoder-only, masked language modeling",
+    "T5: decoder-only, span corruption",
+    "BERT: decoder-only, next-token prediction"
+   ],
+   "answer": 1,
+   "explain": "BERT = encoder, hai chiều, MLM (+NSP). GPT = <b>decoder-only</b>, causal, đoán token kế. T5 = <b>encoder–decoder</b>, span corruption, text-to-text."
+  },
+  {
+   "id": 36,
+   "topic": "Transformer",
+   "q": "Self-attention is used without any positional information. The input tokens are shuffled. What happens to the output?",
+   "options": [
+    "It is shuffled in the same way",
+    "It becomes all zeros",
+    "It becomes a causal sequence",
+    "It is exactly unchanged in order"
+   ],
+   "answer": 0,
+   "explain": "Self-attention là <b>permutation-equivariant</b>: xáo input thế nào, output xáo y như thế, tức mô hình không biết thứ tự. Vì vậy cần positional encoding."
+  },
+  {
+   "id": 37,
+   "topic": "SSL",
+   "q": "SimCLR uses a mini-batch of N = 64 images, giving 2N augmented views. How many negatives does each anchor view have?",
+   "options": [
+    "126",
+    "63",
+    "127",
+    "128"
+   ],
+   "answer": 0,
+   "explain": "2N = 128 view; bỏ chính nó và 1 positive (view kia của cùng ảnh) → 2N − 2 = <b>126</b>."
+  },
+  {
+   "id": 38,
+   "topic": "SSL",
+   "q": "BYOL and SimSiam use no negative pairs. What mainly keeps them from collapsing to a constant output?",
+   "options": [
+    "A very large queue of negative keys from earlier batches",
+    "A pixel reconstruction loss on the masked patches",
+    "A predictor head together with stop-gradient on the target branch",
+    "A softmax classifier trained with the human labels"
+   ],
+   "answer": 2,
+   "explain": "Predictor ở nhánh online + <b>stop-gradient</b> ở nhánh target (BYOL thêm EMA). Hàng đợi negative là của MoCo; khôi phục pixel là của MAE."
+  },
+  {
+   "id": 39,
+   "topic": "SSL",
+   "q": "After SimCLR pretraining, which part is normally used for a downstream classification task?",
+   "options": [
+    "The encoder output h, with the projection head discarded",
+    "The temperature τ, with both networks discarded",
+    "The augmentation module, with random encoder weights",
+    "The projection output z, with the encoder discarded"
+   ],
+   "answer": 0,
+   "explain": "Giữ encoder f và lấy <b>h</b>; bỏ projector. z đã bị ép bất biến với augmentation nên mất thông tin (màu, hướng) mà downstream có thể cần."
+  },
+  {
+   "id": 40,
+   "topic": "Segmentation",
+   "q": "For the foreground class, TP = 40, FP = 10 and FN = 30 pixels. What is the IoU?",
+   "options": [
+    "0.667",
+    "0.571",
+    "0.800",
+    "0.500"
+   ],
+   "answer": 3,
+   "explain": "IoU = TP/(TP+FP+FN) = 40/80 = <b>0.5</b>. 0.667 là Dice = 80/120; 0.8 là precision; 0.571 là recall."
+  },
+  {
+   "id": 41,
+   "topic": "Segmentation",
+   "q": "What is the main purpose of the skip connections in U-Net?",
+   "options": [
+    "To convert semantic labels into separate object instances",
+    "To remove the need for a loss function on small objects",
+    "To bring high-resolution detail from the encoder to the decoder",
+    "To make the encoder and the decoder share the same weights"
+   ],
+   "answer": 2,
+   "explain": "Decoder biết <b>cái gì</b> (ngữ nghĩa) nhưng mất <b>ở đâu</b>; skip mang chi tiết biên từ encoder sang, ghép bằng <b>concat</b> theo kênh (không phải cộng như ResNet)."
+  },
+  {
+   "id": 42,
+   "topic": "Segmentation",
+   "q": "Panoptic evaluation finds three matched pairs with IoU 0.9, 0.7, 0.8, plus one FP and one FN. What is PQ?",
+   "options": [
+    "0.48",
+    "0.75",
+    "0.80",
+    "0.60"
+   ],
+   "answer": 3,
+   "explain": "SQ = trung bình IoU cặp khớp = 0.8. RQ = 3/(3 + ½ + ½) = 0.75. PQ = SQ·RQ = <b>0.60</b>. 0.48 là chia 2.4 cho 5 (quên hệ số ½)."
+  },
+  {
+   "id": 43,
+   "topic": "Segmentation",
+   "q": "Semantic segmentation with 21 classes is trained with <code>nn.CrossEntropyLoss</code>. Which shapes are correct?",
+   "options": [
+    "Logits (B, H, W, 21) and one-hot mask (B, H, W)",
+    "Logits (B, 21, H, W) and integer mask (B, H, W)",
+    "Logits (B, 1, H, W) and integer mask (B, 21, H, W)",
+    "Logits (B, 21) and integer mask (B, H, W)"
+   ],
+   "answer": 1,
+   "explain": "PyTorch đặt chiều lớp ở vị trí 1: logits (B, <b>K</b>, H, W), nhãn là số nguyên (long) shape (B, H, W), <b>không</b> có chiều kênh và không softmax trước."
+  },
+  {
+   "id": 44,
+   "topic": "Detection",
+   "q": "Two boxes in (x₁, y₁, x₂, y₂) format are A = (0, 0, 4, 4) and B = (2, 2, 6, 6). What is their IoU?",
+   "options": [
+    "0.143",
+    "0.250",
+    "0.500",
+    "0.125"
+   ],
+   "answer": 0,
+   "explain": "Giao: 2×2 = 4. Hợp: 16 + 16 − 4 = 28. IoU = 4/28 = <b>0.143</b>. Quên trừ giao sẽ ra 4/32 = 0.125."
+  },
+  {
+   "id": 45,
+   "topic": "Detection",
+   "q": "Three same-class boxes have scores A = 0.9, B = 0.8, C = 0.7, with IoU(A,B) = 0.6, IoU(A,C) = 0.3, IoU(B,C) = 0.7. Which boxes remain after NMS with threshold 0.5?",
+   "options": [
+    "A and C",
+    "A only",
+    "A and B",
+    "A, B and C"
+   ],
+   "answer": 0,
+   "explain": "Lấy A, bỏ B (0.6 ≥ 0.5), giữ C (0.3). B <b>đã bị loại</b> nên không còn quyền loại C → còn <b>A và C</b>. Bẫy: dùng IoU(B,C) = 0.7 để bỏ C."
+  },
+  {
+   "id": 46,
+   "topic": "Detection",
+   "q": "An anchor-free YOLO predicts at strides 8, 16 and 32. How many prediction locations does a 320×320 image give?",
+   "options": [
+    "8400",
+    "2100",
+    "2000",
+    "525"
+   ],
+   "answer": 1,
+   "explain": "40² + 20² + 10² = 1600 + 400 + 100 = <b>2100</b>. 8400 là cho ảnh 640: giảm nửa cạnh thì số vị trí giảm 4 lần. 2000 là quên P5."
+  },
+  {
+   "id": 47,
+   "topic": "Detection",
+   "q": "Two predicted boxes of the correct class both overlap the same ground-truth object with IoU ≥ 0.5. How are they counted when computing AP?",
+   "options": [
+    "The higher-scoring one is TP and the other is FN",
+    "The higher-scoring one is TP and the other is FP",
+    "Both are TP because both pass the threshold",
+    "Both are FP because the match is ambiguous"
+   ],
+   "answer": 1,
+   "explain": "Mỗi GT chỉ khớp <b>một</b> lần, ưu tiên score cao. Box thừa là <b>FP</b>. FN là GT không ai phát hiện, không bao giờ là một box dự đoán."
+  },
+  {
+   "id": 48,
+   "topic": "Detection",
+   "q": "Why does DETR normally not need NMS?",
+   "options": [
+    "It removes the classification branch from the head",
+    "It assigns many positive locations to every object",
+    "It is trained with one-to-one matching between queries and objects",
+    "It predicts only a single box for every input image"
+   ],
+   "answer": 2,
+   "explain": "Hungarian matching gán <b>một-một</b> nên mỗi vật chỉ một query được thưởng, các query thừa học lớp <b>no-object</b>. YOLOv8 gán một-nhiều nên vẫn cần NMS."
+  },
+  {
+   "id": 49,
+   "topic": "Generative",
+   "q": "Which expression is the ELBO maximized by a VAE?",
+   "options": [
+    "E<sub>q(z|x)</sub>[log p(x|z)] − KL(q(z|x) ‖ p(z|x))",
+    "E<sub>q(z|x)</sub>[log p(x|z)] − KL(q(z|x) ‖ p(z))",
+    "E<sub>p(z)</sub>[log q(z|x)] − KL(p(x) ‖ p(z))",
+    "E<sub>q(z|x)</sub>[log p(x|z)] + KL(q(z|x) ‖ p(z))"
+   ],
+   "answer": 1,
+   "explain": "ELBO = tái tạo − KL với <b>prior</b> p(z). KL với posterior thật p(z|x) là <b>khoảng hở</b> giữa log p(x) và ELBO, không nằm trong loss vì không tính được."
+  },
+  {
+   "id": 50,
+   "topic": "Generative",
+   "q": "For one latent dimension, q(z|x) = N(μ = 2, σ² = 1) and the prior is N(0, 1). What is KL(q ‖ p)?",
+   "options": [
+    "0.5",
+    "4.0",
+    "1.0",
+    "2.0"
+   ],
+   "answer": 3,
+   "explain": "½(μ² + σ² − 1 − ln σ²) = ½(4 + 1 − 1 − 0) = <b>2.0</b>. Quên ½ sẽ ra 4."
+  },
+  {
+   "id": 51,
+   "topic": "Generative",
+   "q": "What is the purpose of writing z = μ + σ ⊙ ε with ε ~ N(0, I) in a VAE?",
+   "options": [
+    "To let gradients flow to μ and σ through the sampling step",
+    "To remove the need for an encoder during training",
+    "To make the decoder output sharper than a GAN image",
+    "To force the KL term to be exactly zero for every input"
+   ],
+   "answer": 0,
+   "explain": "<b>Reparameterization trick</b>: đẩy ngẫu nhiên sang ε (không có tham số) nên z khả vi theo μ, σ → backprop được tới encoder."
+  },
+  {
+   "id": 52,
+   "topic": "Generative",
+   "q": "At some point x, p<sub>data</sub>(x) = 0.6 and p<sub>g</sub>(x) = 0.2. What does the optimal GAN discriminator output at x?",
+   "options": [
+    "0.60",
+    "0.33",
+    "0.75",
+    "0.50"
+   ],
+   "answer": 2,
+   "explain": "D* = p_data/(p_data + p_g) = 0.6/0.8 = <b>0.75</b>. Chỉ khi p_g = p_data (cân bằng) thì D* = 0.5."
+  },
+  {
+   "id": 53,
+   "topic": "Generative",
+   "q": "A GAN trained on ten digit classes produces realistic images, but almost all of them are the digit 1. What is this problem called?",
+   "options": [
+    "Mode collapse",
+    "Exposure bias",
+    "Posterior collapse",
+    "Internal covariate shift"
+   ],
+   "answer": 0,
+   "explain": "<b>Mode collapse</b>: G tìm ra vài mẫu lừa được D rồi lặp lại, mất đa dạng. Posterior collapse là của VAE (z bị bỏ qua), exposure bias là của mô hình tự hồi quy."
+  },
+  {
+   "id": 54,
+   "topic": "Generative",
+   "q": "A DDPM has β₁ = 0.1, β₂ = 0.2, β₃ = 0.5. With x₀ = 5 and noise ε = 1, what is x₃ from the closed-form formula?",
+   "options": [
+    "3.80",
+    "5.00",
+    "3.00",
+    "2.44"
+   ],
+   "answer": 0,
+   "explain": "ᾱ₃ = 0.9·0.8·0.5 = 0.36. x₃ = √0.36·5 + √0.64·1 = 3 + 0.8 = <b>3.80</b>. Quên lấy căn: 0.36·5 + 0.64 = 2.44. Nhớ α = 1 − β."
+  },
+  {
+   "id": 55,
+   "topic": "Generative",
+   "q": "In the simplified DDPM training objective, what does the network predict?",
+   "options": [
+    "The probability that x<sub>t</sub> is a real image",
+    "The variance schedule β<sub>t</sub> of the forward process",
+    "The class label of the clean image x₀",
+    "The noise ε that was added to obtain x<sub>t</sub>"
+   ],
+   "answer": 3,
+   "explain": "L = E‖ε − ε_θ(x_t, t)‖²: lấy <b>một</b> t ngẫu nhiên, thêm nhiễu, đoán lại nhiễu. β_t là lịch cố định, không học."
+  },
+  {
+   "id": 56,
+   "topic": "LLM",
+   "q": "During text generation the softmax temperature is lowered from 1.0 to 0.3. What is the effect?",
+   "options": [
+    "The context window becomes longer and memory use drops",
+    "The vocabulary becomes smaller and training becomes faster",
+    "The distribution becomes sharper and the output less random",
+    "The distribution becomes flatter and the output more random"
+   ],
+   "answer": 2,
+   "explain": "softmax(z/T): T &lt; 1 phóng to chênh lệch logit → phân phối <b>nhọn</b>, gần greedy. T &gt; 1 → phẳng, đa dạng hơn."
+  },
+  {
+   "id": 57,
+   "topic": "LLM",
+   "q": "Sorted next-token probabilities are 0.50, 0.25, 0.15, 0.07, 0.03. How many tokens does top-p sampling keep with p = 0.8?",
+   "options": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "answer": 3,
+   "explain": "Cộng dồn: 0.50, 0.75, <b>0.90</b>. Nhóm nhỏ nhất đạt ≥ 0.8 gồm <b>3</b> token (2 token mới 0.75, chưa đủ), sau đó chuẩn hoá lại."
+  },
+  {
+   "id": 58,
+   "topic": "LLM",
+   "q": "LoRA with rank r = 4 is applied to a frozen 1024×1024 weight matrix. How many trainable parameters does it add?",
+   "options": [
+    "4,096",
+    "1,048,576",
+    "8,192",
+    "16,384"
+   ],
+   "answer": 2,
+   "explain": "r(d_in + d_out) = 4·2048 = <b>8,192</b>, khoảng 0.8% của 1,048,576. W₀ đóng băng, chỉ học A và B. 4,096 là chỉ tính một ma trận."
+  },
+  {
+   "id": 59,
+   "topic": "Multimodal",
+   "q": "CLIP is trained with a batch of 32 image–text pairs. How many mismatched (negative) image–text combinations are in the similarity matrix?",
+   "options": [
+    "31",
+    "32",
+    "992",
+    "1024"
+   ],
+   "answer": 2,
+   "explain": "Ma trận 32×32 = 1024 ô; đường chéo 32 ô là positive → <b>992</b> negative. 31 là số negative của <b>một</b> ảnh."
+  },
+  {
+   "id": 60,
+   "topic": "Multimodal",
+   "q": "What is the role of the Q-Former in BLIP-2?",
+   "options": [
+    "It uses learned queries to extract image features for a frozen LLM",
+    "It detects objects and converts the boxes into masks",
+    "It replaces the text tokenizer with an image codebook",
+    "It quantizes the LLM weights to 4-bit before fine-tuning"
+   ],
+   "answer": 0,
+   "explain": "Q-Former là <b>cầu nối</b> nhỏ học được giữa vision encoder đóng băng và LLM đóng băng: một số query cố định cross-attend vào đặc trưng ảnh, cho ra ít token để đưa vào LLM."
+  }
+ ]
+}
